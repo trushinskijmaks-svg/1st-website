@@ -1,0 +1,17 @@
+<input id="a" type="number"> + <input id="b" type="number">
+<button onclick="calc()">=</button>
+<span id="res"></span>
+
+<script>
+async function calc() {
+    let a = parseInt(document.getElementById('a').value);
+    let b = parseInt(document.getElementById('b').value);
+    let res = await fetch('/add', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({a, b})
+    });
+    let data = await res.json();
+    document.getElementById('res').innerText = data.result;
+}
+</script>
